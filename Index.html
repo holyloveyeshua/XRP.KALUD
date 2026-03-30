@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KALUDA | Institutional Grade Digital Asset</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --accent: #0066ff;
+            --card: #0d1117;
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --dim: #8b949e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, rgba(0, 102, 255, 0.1), transparent 40%);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+
+        /* Navigation */
+        nav { padding: 40px 0; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Sora'; font-size: 1.8rem; font-weight: 800; letter-spacing: -1.5px; }
+        .logo span { color: var(--accent); }
+
+        /* Hero */
+        .hero { padding: 80px 0; text-align: center; }
+        .badge { background: rgba(0, 102, 255, 0.1); color: var(--accent); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; margin-bottom: 20px; display: inline-block; }
+        .hero h1 { font-family: 'Sora'; font-size: clamp(2.5rem, 7vw, 4.2rem); line-height: 1.1; margin-bottom: 30px; }
+        .hero p { color: var(--dim); font-size: 1.25rem; max-width: 700px; margin: 0 auto 50px; }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 80px; }
+        .card { background: var(--card); border: 1px solid var(--border); padding: 45px; border-radius: 30px; transition: 0.3s; }
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .card h3 { color: var(--accent); font-family: 'Sora'; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
+        .card h2 { font-family: 'Sora'; font-size: 2.2rem; margin-bottom: 10px; }
+        .card p { color: var(--dim); font-size: 0.95rem; }
+
+        /* TradingView Section */
+        .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 30px; height: 500px; overflow: hidden; margin-bottom: 100px; }
+
+        /* CTA Section */
+        .cta-section { background: linear-gradient(180deg, transparent, rgba(0, 102, 255, 0.05)); padding: 120px 0; text-align: center; border-radius: 50px; border: 1px solid var(--border); margin-bottom: 100px; }
+        .cta-section h2 { font-family: 'Sora'; font-size: 2.8rem; margin-bottom: 40px; }
+        
+        .btn-group { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 22px 45px; border-radius: 18px; font-weight: 700; text-decoration: none; transition: 0.4s; font-size: 1.1rem; }
+        .btn-blue { background: var(--accent); color: white; box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3); }
+        .btn-blue:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .btn-outline { border: 1px solid var(--border); color: white; }
+        .btn-outline:hover { background: rgba(255,255,255,0.05); }
+
+        footer { padding: 60px 0; text-align: center; color: var(--dim); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">KALU<span>DA</span></div>
+        <div style="font-weight: 600; color: var(--accent)">INSTITUTIONAL GRADE</div>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">THE STANDARD FOR GLOBAL PAYMENTS</div>
+        <h1>Global Value Transfer Reimagined.</h1>
+        <p>Institutional-grade digital asset designed for speed, scalability, and regulatory clarity.</p>
+    </section>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Speed</h3>
+            <h2>3-5 Seconds</h2>
+            <p>Transactions settle faster than any other top-tier asset.</p>
+        </div>
+        <div class="card">
+            <h3>Scalability</h3>
+            <h2>1,500 TPS</h2>
+            <p>Handles thousands of transactions per second, 24/7.</p>
+        </div>
+        <div class="card">
+            <h3>Cost</h3>
+            <h2>$0.0002</h2>
+            <p>Negligible transaction fees compared to traditional banking.</p>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <div id="tradingview_widget" style="height: 100%; width: 100%;"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+        <script type="text/javascript">
+            new TradingView.widget({
+                "autosize": true,
+                "symbol": "BITSTAMP:XRPUSDT",
+                "interval": "D",
+                "theme": "dark",
+                "style": "3",
+                "locale": "en",
+                "hide_top_toolbar": true,
+                "container_id": "tradingview_widget"
+            });
+        </script>
+    </div>
+
+    <section class="cta-section">
+        <h2>Secure Your Position.</h2>
+        <div class="btn-group">
+            <a href="https://www.binance.com/register?ref=1050447262" target="_blank" class="btn btn-blue">Invest on Binance</a>
+            <a href="https://t.me/kaludphos" target="_blank" class="btn btn-outline">Join Telegram Channel</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 KALUDA | For Professional Investors Only.
+    </footer>
+</div>
+
+</body>
+</html>
